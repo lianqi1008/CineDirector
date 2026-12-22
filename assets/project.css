@@ -107,6 +107,7 @@ nav.top a.sec.on{background:#edf4f1;color:var(--accent)}
 .hero h1 .paper-title{display:block;max-width:1000px;margin:0 auto;font-size:clamp(25px,3vw,38px);font-weight:500;line-height:1.38;letter-spacing:-.035em;text-wrap:balance;color:var(--text)}
 .paper-authors{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 26px;font-size:17px;line-height:1.8;color:var(--muted);font-weight:400}
 .paper-authors>span{white-space:nowrap}
+.paper-author-notes{display:flex;justify-content:center;flex-wrap:wrap;gap:2px 16px;margin-top:4px;font-size:13px;line-height:1.6;color:var(--muted)}
 .paper-authors sup,.paper-affiliations sup{font-size:.7em;margin-left:2px}
 .paper-affiliations{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;margin-top:10px;font-size:14px;line-height:1.8;color:var(--muted)}
 .paper-affiliations sup{margin-left:0;margin-right:4px}
