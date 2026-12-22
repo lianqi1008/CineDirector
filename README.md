@@ -15,9 +15,13 @@
 
 ## Overview
 
-**CineDirector** is an agentic framework for multi-shot video generation. After each clip, a reviewer checks which events occurred and which states changed. CineDirector records those verified observations in a Narrative Memory and uses them to plan subsequent shots and select visual references. It plans events, shots, and generation units separately, so a later clip can finish an action that an earlier clip began.
+**CineDirector plans each new shot using events and state changes verified in earlier footage.**
 
 ![CineDirector framework showing how planning, generation, review, and memory updates guide each subsequent shot](figures/framework.png)
+
+- **Plan across cuts.** Separate story events, camera shots, and generation units so an action can continue across clips.
+- **Review each clip.** Check which planned events occurred and which states changed.
+- **Carry the story forward.** Record verified changes in Narrative Memory and select references from Visual Memory for the next clip.
 
 ## CineBench and results
 
