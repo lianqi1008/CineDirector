@@ -29,6 +29,21 @@
   });
 })();
 
+// Expand the data from the center of each plot while the axes stay in place.
+(function () {
+  var chart = document.querySelector('.radar-chart');
+  var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!chart || motion.matches || !('IntersectionObserver' in window)) return;
+
+  chart.classList.add('radar-pending');
+  var observer = new IntersectionObserver(function (entries) {
+    if (!entries[0].isIntersecting) return;
+    chart.classList.replace('radar-pending', 'radar-entering');
+    observer.disconnect();
+  }, { threshold: 0.25 });
+  observer.observe(chart);
+})();
+
 (function(){
   var hero=document.querySelector('.cinematic-hero');
   var reel=document.querySelector('.hero-mosaic');
