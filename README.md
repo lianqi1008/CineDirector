@@ -44,77 +44,11 @@ CineBench evaluates whether a video shows the required events and whether their 
 
 ## Quantitative results
 
-<table>
-  <thead>
-    <tr>
-      <th align="left" scope="col">Metric ↑</th>
-      <th align="center" scope="col">Best baseline</th>
-      <th align="center" scope="col">CineDirector</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr><th colspan="3" align="left" scope="rowgroup">Shot-specified</th></tr>
-    <tr>
-      <td>Event completion</td>
-      <td align="center">0.758</td>
-      <td align="center"><strong>0.916</strong></td>
-    </tr>
-    <tr>
-      <td>Temporal dependency</td>
-      <td align="center">0.544</td>
-      <td align="center"><strong>0.844</strong></td>
-    </tr>
-    <tr>
-      <td>State transition accuracy</td>
-      <td align="center">0.517</td>
-      <td align="center"><strong>0.658</strong></td>
-    </tr>
-    <tr>
-      <td>State persistence</td>
-      <td align="center">0.326</td>
-      <td align="center"><strong>0.571</strong></td>
-    </tr>
-  </tbody>
-  <tbody>
-    <tr><th colspan="3" align="left" scope="rowgroup">Narrative-driven</th></tr>
-    <tr>
-      <td>Event completion</td>
-      <td align="center">0.703</td>
-      <td align="center"><strong>0.938</strong></td>
-    </tr>
-    <tr>
-      <td>Event order</td>
-      <td align="center">0.709</td>
-      <td align="center"><strong>0.880</strong></td>
-    </tr>
-    <tr>
-      <td>Causal consistency</td>
-      <td align="center">0.700</td>
-      <td align="center"><strong>0.900</strong></td>
-    </tr>
-    <tr>
-      <td>State transition accuracy</td>
-      <td align="center">0.531</td>
-      <td align="center"><strong>0.697</strong></td>
-    </tr>
-    <tr>
-      <td>State persistence</td>
-      <td align="center">0.367</td>
-      <td align="center"><strong>0.492</strong></td>
-    </tr>
-    <tr>
-      <td>Narrative coherence</td>
-      <td align="center">4.10</td>
-      <td align="center"><strong>4.80</strong></td>
-    </tr>
-  </tbody>
-</table>
-
-Higher is better for all metrics. Best baseline is selected per metric. See [Tables 3 and 4 of the paper](https://arxiv.org/abs/2612.33548) for full results.
-
 ![Radar plots comparing CineDirector and baseline methods across metric families for both CineBench tasks](figures/cinebench-results.png)
 
 Each radar axis summarizes one metric family. The outer ring marks the best score within the task.
+
+See [Tables 3 and 4 of the paper](https://arxiv.org/abs/2612.33548) for full results.
 
 ## Qualitative example
 
