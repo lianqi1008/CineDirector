@@ -44,16 +44,23 @@ CineBench evaluates whether a video shows the required events and whether their 
 
 ## Quantitative results
 
-The baseline column shows the strongest baseline on each metric. Compare scores within the same task.
+Best baseline is the strongest baseline score for each metric.
 
-| Task | Metric | Best baseline | CineDirector |
-| --- | --- | ---: | ---: |
-| Shot-specified | Event completion ↑ | 0.758 | **0.916** |
-| Shot-specified | Temporal dependency ↑ | 0.544 | **0.844** |
-| Shot-specified | State transition accuracy ↑ | 0.517 | **0.658** |
-| Shot-specified | State violation incidence ↓ | 0.024 | **0.007** |
-| Narrative-driven | Event completion ↑ | 0.703 | **0.938** |
-| Narrative-driven | Narrative coherence ↑ | 4.10 | **4.80** |
+### Shot-specified
+
+| Metric | Best baseline | CineDirector |
+| --- | :---: | :---: |
+| Event completion ↑ | 0.758 | **0.916** |
+| Temporal dependency ↑ | 0.544 | **0.844** |
+| State transition accuracy ↑ | 0.517 | **0.658** |
+| State violation incidence ↓ | 0.024 | **0.007** |
+
+### Narrative-driven
+
+| Metric | Best baseline | CineDirector |
+| --- | :---: | :---: |
+| Event completion ↑ | 0.703 | **0.938** |
+| Narrative coherence ↑ | 4.10 | **4.80** |
 
 ![Radar plots comparing CineDirector and baseline methods across metric families for both CineBench tasks](figures/cinebench-results.png)
 
