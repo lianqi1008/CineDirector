@@ -2,9 +2,11 @@
 
 # CineDirector: Grounding Narrative Progression in Observation for Multi-Shot Video Generation
 
-Anqi Li<sup>1,*</sup>, Junhao Du<sup>1</sup>, Xinyuan Chen<sup>2,†</sup>, Guo Lu<sup>1,‡</sup><br>
-<sup>1</sup>Shanghai Jiao Tong University · <sup>2</sup>Shanghai Artificial Intelligence Laboratory<br>
-<sup>*</sup>Work done during an internship at Shanghai AI Laboratory. <sup>†</sup>Project lead. <sup>‡</sup>Corresponding author.
+<p>
+  Anqi Li<sup>1</sup>, Junhao Du<sup>1</sup>, Xinyuan Chen<sup>2,†</sup>, Guo Lu<sup>1,‡</sup><br>
+  <sup>1</sup>Shanghai Jiao Tong University · <sup>2</sup>Shanghai Artificial Intelligence Laboratory<br>
+  <sup>†</sup>Project lead. <sup>‡</sup>Corresponding author.
+</p>
 
 [![Project Page](https://img.shields.io/badge/Project-Page-green)](https://lianqi1008.github.io/CineDirector/)
 [![CineDirector on arXiv](https://img.shields.io/badge/CineDirector-arXiv-red)](https://arxiv.org/abs/2612.33548)
