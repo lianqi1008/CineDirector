@@ -293,6 +293,18 @@ nav.top .comparison-links .item{padding-left:10px;color:var(--muted);font-size:1
 .scene-brief>summary:hover,.scene-brief[open]>summary{background:#e2ece6}
 .scene-brief>.brief.wide{margin-top:0;background:transparent}
 .benchmark-example>summary{font-family:var(--heading-font);font-size:23px;font-weight:500}
+.citation pre{
+  margin:0;
+  padding:clamp(14px,2vw,24px);
+  border:1px solid var(--line2);
+  border-radius:var(--radius);
+  background:var(--panel2);
+  color:var(--text);
+  font-size:13px;
+  line-height:1.6;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
 footer{border-top:1px solid var(--line2);color:var(--muted);background:var(--paper)}
 @media(max-width:700px){
   .method-intro,.part-head{padding-bottom:22px}
