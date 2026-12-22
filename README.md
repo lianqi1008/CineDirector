@@ -44,37 +44,76 @@ CineBench evaluates whether a video shows the required events and whether their 
 
 ## Quantitative results
 
-The tables show all event fidelity and state consistency metrics for both tasks, plus narrative coherence for the narrative-driven task. Best baseline is the strongest baseline score for each metric. See Tables 3 and 4 in the [paper](https://arxiv.org/abs/2612.33548) for the full results.
+<table>
+  <thead>
+    <tr>
+      <th rowspan="2" align="left" scope="col">Metric ↑</th>
+      <th colspan="2" align="center" scope="colgroup">Shot-specified</th>
+      <th colspan="2" align="center" scope="colgroup">Narrative-driven</th>
+    </tr>
+    <tr>
+      <th align="center" scope="col">Best baseline</th>
+      <th align="center" scope="col">CineDirector</th>
+      <th align="center" scope="col">Best baseline</th>
+      <th align="center" scope="col">CineDirector</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Event completion</td>
+      <td align="center">0.758</td>
+      <td align="center"><strong>0.916</strong></td>
+      <td align="center">0.703</td>
+      <td align="center"><strong>0.938</strong></td>
+    </tr>
+    <tr>
+      <td>State transition accuracy</td>
+      <td align="center">0.517</td>
+      <td align="center"><strong>0.658</strong></td>
+      <td align="center">0.531</td>
+      <td align="center"><strong>0.697</strong></td>
+    </tr>
+    <tr>
+      <td>State persistence</td>
+      <td align="center">0.326</td>
+      <td align="center"><strong>0.571</strong></td>
+      <td align="center">0.367</td>
+      <td align="center"><strong>0.492</strong></td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
+      <td>Temporal dependency</td>
+      <td align="center">0.544</td>
+      <td align="center"><strong>0.844</strong></td>
+      <td colspan="2" align="center">—</td>
+    </tr>
+    <tr>
+      <td>Event order</td>
+      <td colspan="2" align="center">—</td>
+      <td align="center">0.709</td>
+      <td align="center"><strong>0.880</strong></td>
+    </tr>
+    <tr>
+      <td>Causal consistency</td>
+      <td colspan="2" align="center">—</td>
+      <td align="center">0.700</td>
+      <td align="center"><strong>0.900</strong></td>
+    </tr>
+    <tr>
+      <td>Narrative coherence</td>
+      <td colspan="2" align="center">—</td>
+      <td align="center">4.10</td>
+      <td align="center"><strong>4.80</strong></td>
+    </tr>
+  </tbody>
+</table>
 
-### Shot-specified
-
-| Metric | Best baseline | CineDirector |
-| --- | :---: | :---: |
-| Event completion ↑ | 0.758 | **0.916** |
-| Temporal dependency ↑ | 0.544 | **0.844** |
-| State transition accuracy ↑ | 0.517 | **0.658** |
-| State persistence ↑ | 0.326 | **0.571** |
-| State violation incidence ↓ | 0.024 | **0.007** |
-
-### Narrative-driven
-
-| Metric | Best baseline | CineDirector |
-| --- | :---: | :---: |
-| Event completion ↑ | 0.703 | **0.938** |
-| Event order ↑ | 0.709 | **0.880** |
-| Causal consistency ↑ | 0.700 | **0.900** |
-| State transition accuracy ↑ | 0.531 | **0.697** |
-| State persistence ↑ | 0.367 | **0.492** |
-| State violation incidence ↓ | **0.000** | **0.000** |
-| Narrative coherence ↑ | 4.10 | **4.80** |
+Higher is better for all metrics. The best baseline is selected per metric. A dash indicates that the metric does not apply to that task. Full results appear in Tables 3 and 4 of the [paper](https://arxiv.org/abs/2612.33548).
 
 ![Radar plots comparing CineDirector and baseline methods across metric families for both CineBench tasks](figures/cinebench-results.png)
 
 Each radar axis summarizes one metric family. The outer ring marks the best score within the task.
-
-### What the ablations show
-
-On 15 narrative-driven scenes, removing observation-grounded memory lowers state persistence from **0.492 to 0.308**. Removing the generation-unit layer lowers event completion from **0.938 to 0.831**. Freezing the initial shot plan lowers state transition accuracy from **0.710 to 0.646**.
 
 ## Qualitative example
 
