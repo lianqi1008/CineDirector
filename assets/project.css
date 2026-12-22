@@ -110,6 +110,7 @@ nav.top a.sec.on{background:#edf4f1;color:var(--accent)}
 .paper-authors sup,.paper-affiliations sup{font-size:.7em;margin-left:2px}
 .paper-affiliations,.paper-author-notes{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;margin-top:10px;font-size:14px;line-height:1.8;color:var(--muted)}
 .paper-author-notes{gap:2px 16px;margin-top:4px}
+.paper-author-notes sup{font-size:.7em;line-height:0}
 .paper-affiliations sup{margin-left:0;margin-right:4px}
 .hero-links{margin-top:26px;gap:10px}
 .hero-links a{gap:9px;font-size:14px;padding:10px 22px;transition:background .15s,border-color .15s}
