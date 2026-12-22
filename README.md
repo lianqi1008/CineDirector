@@ -17,19 +17,57 @@
 
 **CineDirector plans each new shot using events and state changes verified in earlier footage.**
 
+- [How CineDirector works](#how-cinedirector-works)
+- [CineBench and quantitative results](#cinebench)
+- [Farewell scene comparison](#qualitative-example)
+
+## How CineDirector works
+
 ![CineDirector framework showing how planning, generation, review, and memory updates guide each subsequent shot](figures/framework.png)
 
-- **Plan across cuts.** Separate story events, camera shots, and generation units so an action can continue across clips.
-- **Review each clip.** Check which planned events occurred and which states changed.
-- **Carry the story forward.** Record verified changes in Narrative Memory and select references from Visual Memory for the next clip.
+1. **Plan the next generation unit.** The planner tracks story events, camera shots, and generation units separately. An event can remain in progress across several clips, including across a cut.
+2. **Generate and review the clip.** The reviewer checks sampled frames and audio for event progress, state changes, identity, dialogue, and continuity. A clip can be accepted for verified progress while the remainder of the action stays pending.
+3. **Update memory or repair locally.** Narrative Memory records completed events, current states, and verified dialogue. Visual Memory stores approved references and frames from accepted clips. The planner selects references consistent with the current story state. A rejected clip is repaired without regenerating accepted footage.
 
-## CineBench and results
+## CineBench
 
-**CineBench** uses film scenes with actions that span cuts to evaluate event fidelity and state consistency. It covers two tasks. In **shot-specified generation**, the system follows a given shot list. In **narrative-driven generation**, the system designs its own shots from a narrative prompt.
+CineBench evaluates whether a video shows the required events and whether their effects persist across shots. Each task is scored against a fixed set of requirements derived from its text input.
 
-Compared with the strongest baseline on each metric, CineDirector improves state transition accuracy from **0.517 to 0.658** in shot-specified generation and event completion from **0.703 to 0.938** in narrative-driven generation.
+| Task | Scenes | Input and planning responsibility |
+| --- | ---: | --- |
+| Shot-specified | 30 | Follow an ordered shot list alongside the scene and dialogue requirements. |
+| Narrative-driven | 20 | Design the shots and cuts from the essential events, ending, and dialogue requirements. |
+
+- **Event fidelity** checks completion and required relationships between events, such as their order or prerequisites.
+- **State consistency** checks whether the required state changes occur and whether their effects persist in later shots.
+- **Complementary metrics** cover visual quality and consistency, with text–video alignment for the shot-specified task and narrative coherence and dialogue fidelity for the narrative-driven task.
+
+## Quantitative results
+
+The baseline column shows the strongest baseline on each metric. Compare scores within the same task.
+
+| Task | Metric | Best baseline | CineDirector |
+| --- | --- | ---: | ---: |
+| Shot-specified | Event completion ↑ | 0.758 | **0.916** |
+| Shot-specified | Temporal dependency ↑ | 0.544 | **0.844** |
+| Shot-specified | State transition accuracy ↑ | 0.517 | **0.658** |
+| Shot-specified | State violation incidence ↓ | 0.024 | **0.007** |
+| Narrative-driven | Event completion ↑ | 0.703 | **0.938** |
+| Narrative-driven | Narrative coherence ↑ | 4.10 | **4.80** |
 
 ![Radar plots comparing CineDirector and baseline methods across metric families for both CineBench tasks](figures/cinebench-results.png)
+
+Each radar axis summarizes one metric family. The outer ring marks the best score within the task.
+
+### What the ablations show
+
+On 15 narrative-driven scenes, removing observation-grounded memory lowers state persistence from **0.492 to 0.308**. Removing the generation-unit layer lowers event completion from **0.938 to 0.831**. Freezing the initial shot plan lowers state transition accuracy from **0.710 to 0.646**.
+
+## Qualitative example
+
+In the farewell scene, the travelers must board and depart in the same car across several shots. The figure compares four systems at the same story events. CineDirector keeps the travelers and car consistent through boarding and departure.
+
+![Farewell scene comparison across ViMax, MovieAgent, CineCrew, and CineDirector at four story events](figures/farewell-comparison.png)
 
 ## Citation
 
